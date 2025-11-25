@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us</title>
+
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #111;
+      color: #fff;
+      position: sticky;
+      top: 0;
+    }
+    .nav-center { display: flex; gap: 25px; list-style: none; }
+    .nav-center li a { color: white; text-decoration: none; }
+    .nav-right { cursor: pointer; }
+
+    /* CONTENT */
+    .container {
+      padding: 40px;
+      text-align: center;
+    }
+
+    /* LOGIN POPUP */
+    #login-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .popup-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      font-weight: bold;
+      color: black;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-left">LOGO</div>
+    <ul class="nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right" onclick="openLogin()">Login</div>
+  </nav>
+
+  <!-- ABOUT CONTENT -->
+  <div class="container">
+    <h1>About Our Store</h1>
+    <p>
+      I am a passionate and dedicated developer who focuses on creating clean, responsive, and user-friendly websites.<br>
+I specialize in front-end development, UI design, and transforming ideas into functional digital experiences.<br>
+I continuously improve my skills, learn new technologies, and deliver high-quality work that meets client needs.<br>
+My goal is to build modern, efficient, and meaningful solutions that make a strong impact.
+
+    </p>
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" 
+         style="width:100%; max-width:800px; border-radius:10px; margin-top:20px;">
+  </div>
+
+   <!-- LOGIN POPUP -->
+ <div id="login-popup" 
+     style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:9999;">
+
+  <div style="position:relative; padding:30px; background:white; width:300px; border-radius:10px;">
+    
+    <span onclick="closeLogin()" 
+          style="position:absolute; color:black; top:10px; right:15px; font-size:28px; cursor:pointer;">
+      ×
+    </span>
+
+    <h3 style="color:black">Login</h3>
+    <input type="text" placeholder="Username" style="width:100%; padding:8px;"><br><br>
+      <input type="password" placeholder="Password" style="width:100%; padding:8px;"><br><br>
+      <button style="width:100%; padding:10px; background:black; color:white; border:none;">Login</button>
+  </div>
+
+</div>
+    <script>
+    function openLogin() {
+      document.getElementById('login-popup').style.display = 'flex';
+    }
+    function closeLogin() {
+      document.getElementById('login-popup').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

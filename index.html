@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Demo</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #111;
+      color: #fff;
+      position: sticky;
+      top: 0;
+    }
+    nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:visited {
+  color: white;
+}
+
+
+
+    .nav-center { display: flex; gap: 25px; list-style: none; }
+    .nav-center li { cursor: pointer; }
+    .nav-right { cursor: pointer; }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      text-align: center;
+    }
+    .hero img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      filter: brightness(1);
+      transition: 0.2s;
+    }
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 40px;
+      color: white;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .range-box {
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      
+    }
+    .hero{
+        object-fit: cover;
+        width: 100%;
+    }
+    .product {
+      background: #f1f1f1;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #222;
+      color: white;
+      margin-top: 40px;
+    }
+
+    /* LOGIN POPUP */
+    #login-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 24px;
+      font-weight: bold;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-left">LOGO</div>
+    <ul class="nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right" onclick="openLogin()">Login</div>
+  </nav>
+
+  <!-- HERO IMAGE -->
+  <section class="hero">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" />
+    <div class="hero-text">Welcome to Our Store</div>
+  </section>
+
+  <!-- RANGE SLIDER -->
+  <div class="range-box">
+    <label>Adjust Image Brightness</label><br>
+    <input type="range" min="0.2" max="2" step="0.1" value="1" oninput="adjustBrightness(this.value)">
+  </div>
+
+  <!-- PRODUCTS SECTION -->
+  <h2 style="text-align:center;">Product Collection</h2>
+  <div class="products">
+    <div class="product"><img id="hero" src="giraffe.jpg" /></div>
+    <div class="product"><img id="hero" src="giraffe.jpg" /></div>
+    <div class="product"><img id="hero" src="giraffe.jpg" /></div>
+    <div class="product"><img id="hero" src="giraffe.jpg" /></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Your Store. All Rights Reserved.
+  </footer>
+
+  <!-- LOGIN POPUP -->
+ <div id="login-popup" 
+     style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:9999;">
+
+  <div style="position:relative; padding:30px; background:white; width:300px; border-radius:10px;">
+    
+    <span onclick="closeLogin()" 
+          style="position:absolute; color:black; top:10px; right:15px; font-size:28px; cursor:pointer;">
+      ×
+    </span>
+
+    <h3 style="color:black">Login</h3>
+    <input type="text" placeholder="Username" style="width:100%; padding:8px;"><br><br>
+      <input type="password" placeholder="Password" style="width:100%; padding:8px;"><br><br>
+      <button style="width:100%; padding:10px; background:black; color:white; border:none;">Login</button>
+  </div>
+
+</div>
+
+  </div>
+
+  <script>
+    function openLogin() {
+      document.getElementById('login-popup').style.display = 'flex';
+    }
+    function closeLogin() {
+      document.getElementById('login-popup').style.display = 'none';
+    }
+    function adjustBrightness(level) {
+      document.getElementById('hero-img').style.filter = `brightness(${level})`;
+    }
+
+    // Typing Animation
+    const textElement = document.querySelector('.hero-text');
+    const fullText = "Welcome to Our Store House";
+    let index = 0;
+    let isDeleting = false;
+
+    function typeEffect() {
+      if (!isDeleting && index <= fullText.length) {
+        textElement.textContent = fullText.slice(0, index++);
+      } else if (isDeleting && index >= 0) {
+        textElement.textContent = fullText.slice(0, index--);
+      }
+
+      if (index === fullText.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1000);
+        return;
+      }
+      if (index < 0) {
+        isDeleting = false;
+        index = 0;
+      }
+      setTimeout(typeEffect, isDeleting ? 80 : 120);
+    }
+
+    typeEffect();
+  </script>
+
+</body>
+</html>
+   
